@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ВО: бани, сауны и хаммамы под ключ в Челябинске</title>
+<meta name="description" content="Компания «ВО»: бани, сауны, хаммамы и снежные комнаты под ключ. Отделка от 200 000 ₽, гарантия 2 года по договору. Челябинск и 8 регионов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="nav-wrap">
+  <header class="nav">
+    <a class="brand" href="#top">ВО</a>
+    <span class="brand-note">Челябинск · с 2019</span>
+    <nav class="nav__links" aria-label="Разделы">
+      <a href="#line">Форматы</a>
+      <a href="#works">Работы</a>
+      <a href="#price">Цены</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="nav__tel" href="tel:+79000930148">+7 900 093-01-48</a>
+  </header>
+  <div class="meter" aria-hidden="true"><span id="meterFill"></span></div>
+</div>
+
+<main id="top">
+
+  <!-- HERO: видео их объекта в параллаксе, крупная антиква -->
+  <section class="hero">
+    <div class="hero__photo" aria-hidden="true">
+      <img class="hero__media" id="heroImg" src="assets/hero-poster.jpg" width="1280" height="854" alt="">
+      <video class="hero__media" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg" width="1280" height="854">
+        <source src="assets/hero-loop.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero__inner frame">
+      <span class="hero__vlabel" aria-hidden="true">Челябинск · Братьев Кашириных, 73</span>
+      <h1>Жар, пар<br>и тишина</h1>
+      <p class="hero__lead">Бани, сауны, хаммамы и снежные комнаты. Строим и отделываем с нуля, от замера до сдачи с гарантией 2 года.
+        Одна бригада на объект. Челябинск и 8 регионов.</p>
+      <div class="hero__row">
+        <a class="btn" href="#price">Собрать смету</a>
+        <a class="hero__arrow" href="tel:+79000930148">или позвонить · +7 900 093-01-48</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОЛОСА ФАКТОВ -->
+  <div class="facts frame">
+    <p><b>с 2019</b><span>года на рынке</span></p>
+    <p><b>150+</b><span>объектов сдано</span></p>
+    <p><b>5,0</b><span>рейтинг 2ГИС, 22 отзыва</span></p>
+    <p><b>2 года</b><span>гарантия по договору</span></p>
+  </div>
+
+  <!-- ФОРМАТЫ: блок прилипает на время прокрутки · 5 состояний меняются по скроллу -->
+  <section class="line" id="line" aria-labelledby="line-title">
+    <div class="line__pin" id="linePin">
+        <div class="frame line__frame">
+          <h2 id="line-title">Пять форматов</h2>
+          <p class="line__lead">Влажный пар русской бани, сухой жар финской сауны, мягкий пар хаммама, минус снежной комнаты и управление умной сауной. Листайте · покажем детали и цены.</p>
+
+          <div class="line__grid">
+            <div class="line__stage">
+              <div class="line__photo">
+                <img class="line__pic is-visible" data-tone="cool" src="assets/pf-14.jpg" width="912" height="1216" alt="Снежная комната с ледяной стеной и мягким светом" data-src="assets/pf-14.jpg">
+                <img class="line__pic" data-tone="warm" src="assets/pf-12.jpg" width="912" height="1216" alt="Хаммам с мозаикой и подсветкой лежаков" data-src="assets/pf-12.jpg">
+                <img class="line__pic" data-tone="warm" src="assets/pf-07.jpg" width="912" height="1216" alt="Парная из кедра с подсвеченными полками" data-src="assets/pf-07.jpg">
+                <img class="line__pic" data-tone="warm" src="assets/pf-06-conv.jpg" width="912" height="1216" alt="Сауна с реечными стенами и мягкой подсветкой" data-src="assets/pf-06-conv.jpg">
+                <img class="line__pic" data-tone="warm" src="assets/pf-11.jpg" width="912" height="1216" alt="Современная сауна со стеклянной дверью" data-src="assets/pf-11.jpg">
+              </div>
+              <div class="line__readout">
+                <span class="line__deg" id="lineDeg">ниже нуля</span>
+                <span class="line__note" id="lineNote">снег и лёд</span>
+              </div>
+              <!-- температурная шкала: снег → лёд → огонь, клик выбирает формат -->
+              <div class="thermo" id="thermo" role="tablist" aria-label="Температура формата">
+                <div class="thermo__track" aria-hidden="true">
+                  <span class="thermo__snow">
+                    <i class="flake" style="--x:8%;--d:0s;--s:3.2s;--r:3px"></i>
+                    <i class="flake" style="--x:20%;--d:-0.7s;--s:2.6s;--r:2px"></i>
+                    <i class="flake" style="--x:31%;--d:-1.6s;--s:3.6s;--r:4px"></i>
+                    <i class="flake" style="--x:43%;--d:-0.3s;--s:2.9s;--r:2px"></i>
+                    <i class="flake" style="--x:55%;--d:-2.1s;--s:3.4s;--r:3px"></i>
+                    <i class="flake" style="--x:67%;--d:-1.1s;--s:2.7s;--r:2px"></i>
+                    <i class="flake" style="--x:79%;--d:-2.4s;--s:3.1s;--r:3px"></i>
+                    <i class="flake" style="--x:91%;--d:-0.5s;--s:3.8s;--r:2px"></i>
+                  </span>
+                  <span class="thermo__ice">
+                    <i class="shard" style="--x:18%;--d:0s"></i>
+                    <i class="shard" style="--x:46%;--d:-1.4s"></i>
+                    <i class="shard" style="--x:72%;--d:-2.6s"></i>
+                  </span>
+                  <span class="thermo__fire">
+                    <i class="flame" style="--x:8%;--d:0s;--h:70%"></i>
+                    <i class="flame flame--hi" style="--x:20%;--d:-0.45s;--h:95%"></i>
+                    <i class="flame" style="--x:32%;--d:-0.9s;--h:62%"></i>
+                    <i class="flame flame--hi" style="--x:44%;--d:-0.2s;--h:100%"></i>
+                    <i class="flame" style="--x:56%;--d:-1.1s;--h:76%"></i>
+                    <i class="flame flame--hi" style="--x:68%;--d:-0.65s;--h:92%"></i>
+                    <i class="flame" style="--x:80%;--d:-1.5s;--h:64%"></i>
+                    <i class="flame flame--hi" style="--x:92%;--d:-0.35s;--h:84%"></i>
+                  </span>
+                  <span class="thermo__glow" id="thermoGlow"></span>
+                </div>
+                <input class="thermo__range" id="thermoRange" type="range" min="0" max="4" step="1" value="0" aria-label="Формат по температуре">
+                <ol class="thermo__marks">
+                  <li><button type="button" role="tab" aria-selected="true" data-idx="0"><b>Снежная</b><span>ниже нуля</span></button></li>
+                  <li><button type="button" role="tab" aria-selected="false" data-idx="1"><b>Хаммам</b><span>мягкий пар</span></button></li>
+                  <li><button type="button" role="tab" aria-selected="false" data-idx="2"><b>Баня</b><span>60–70°</span></button></li>
+                  <li><button type="button" role="tab" aria-selected="false" data-idx="3"><b>Сауна</b><span>80–110°</span></button></li>
+                  <li><button type="button" role="tab" aria-selected="false" data-idx="4"><b>Умная</b><span>с голоса</span></button></li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="line__side">
+              <div class="line__items">
+                <article class="line__item is-on" data-img="assets/pf-14.jpg" data-alt="Снежная комната с ледяной стеной и мягким светом" data-temp="ниже нуля" data-note="снег и лёд" data-tone="cool">
+                  <h3>Снежная комната</h3>
+                  <p class="line__meta">Снежная комната · минусовая температура</p>
+                  <div class="line__copy">
+                    <p>Контраст после жара: минусовая температура, стены и потолок из искусственного снега и льда.</p>
+                    <p class="line__price">Устройство от 1 650 000 ₽</p>
+                  </div>
+                </article>
+
+                <article class="line__item" data-img="assets/pf-12.jpg" data-alt="Хаммам с мозаикой и подсветкой лежаков" data-temp="мягкий пар" data-note="мозаика и мрамор" data-tone="warm">
+                  <h3>Хаммам</h3>
+                  <p class="line__meta">Хаммам · мягкий пар · мозаика</p>
+                  <div class="line__copy">
+                    <p>Тёплые лежаки с подогревом, парогенератор, автоматика климата. Итальянский мрамор и ручная мозаика.</p>
+                    <p class="line__price">Отделка от 300 000 ₽</p>
+                  </div>
+                </article>
+
+                <article class="line__item" data-img="assets/pf-07.jpg" data-alt="Парная из кедра с подсвеченными полками" data-temp="60–70°" data-note="влажность 50–70%" data-tone="warm">
+                  <h3>Русская баня</h3>
+                  <p class="line__meta">Баня · 60–70° · влажность 50–70%</p>
+                  <div class="line__copy">
+                    <p>Влажный пар и веник. Отделка липой или осиной, печь, вентиляция. Готовый сруб · от 2 до 6 недель.</p>
+                    <p class="line__price">Отделка от 300 000 ₽ · с нуля от 2 500 000 ₽</p>
+                  </div>
+                </article>
+
+                <article class="line__item" data-img="assets/pf-06-conv.jpg" data-alt="Сауна с реечными стенами и мягкой подсветкой" data-temp="80–110°" data-note="влажность 5–15%" data-tone="warm">
+                  <h3>Финская сауна</h3>
+                  <p class="line__meta">Сауна · 80–110° · влажность 5–15%</p>
+                  <div class="line__copy">
+                    <p>Сухой жар и хвойные породы: кедр, абаш. Печь Sangens или ПроМеталл, ровный свет без мерцания.</p>
+                    <p class="line__price">Отделка от 200 000 ₽</p>
+                  </div>
+                </article>
+
+                <article class="line__item" data-img="assets/pf-11.jpg" data-alt="Современная сауна со стеклянной дверью" data-temp="с голоса" data-note="и из приложения" data-tone="warm">
+                  <h3>Умная сауна</h3>
+                  <p class="line__meta">Умная сауна · управление с голоса</p>
+                  <div class="line__copy">
+                    <p>Температура, свет, вентиляция и музыка через приложение или голосового помощника.</p>
+                    <p class="line__price">Интеграция от 450 000 ₽</p>
+                  </div>
+                </article>
+              </div>
+              <div class="line__details" aria-live="polite">
+                <div class="line__detail is-on" data-idx="0">
+                  <p>Контраст после жара: минусовая температура, стены и потолок из искусственного снега и льда.</p>
+                  <p class="line__price">Устройство от 1 650 000 ₽</p>
+                </div>
+                <div class="line__detail" data-idx="1">
+                  <p>Тёплые лежаки с подогревом, парогенератор, автоматика климата. Итальянский мрамор и ручная мозаика.</p>
+                  <p class="line__price">Отделка от 300 000 ₽</p>
+                </div>
+                <div class="line__detail" data-idx="2">
+                  <p>Влажный пар и веник. Отделка липой или осиной, печь, вентиляция. Готовый сруб · от 2 до 6 недель.</p>
+                  <p class="line__price">Отделка от 300 000 ₽ · с нуля от 2 500 000 ₽</p>
+                </div>
+                <div class="line__detail" data-idx="3">
+                  <p>Сухой жар и хвойные породы: кедр, абаш. Печь Sangens или ПроМеталл, ровный свет без мерцания.</p>
+                  <p class="line__price">Отделка от 200 000 ₽</p>
+                </div>
+                <div class="line__detail" data-idx="4">
+                  <p>Температура, свет, вентиляция и музыка через приложение или голосового помощника.</p>
+                  <p class="line__price">Интеграция от 450 000 ₽</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+  </section>
+
+  <!-- РАБОТЫ: реальные объекты с фильтром + горизонтальная лента -->
+  <section class="works" id="works" aria-labelledby="works-title">
+    <div class="works__head frame">
+      <h2 id="works-title">Наши работы</h2>
+      <p>Парные, сауны и хаммамы, которые мы сдали. Листайте ленту вниз · она едет вбок.</p>
+    </div>
+
+    <div class="works__tabs frame" role="group" aria-label="Тип объекта">
+      <button class="works__tab is-on" type="button" data-filter="all" aria-pressed="true">Все</button>
+      <button class="works__tab" type="button" data-filter="parnaya" aria-pressed="false">Парные</button>
+      <button class="works__tab" type="button" data-filter="sauna" aria-pressed="false">Сауны</button>
+      <button class="works__tab" type="button" data-filter="hammam" aria-pressed="false">Хаммамы</button>
+    </div>
+
+    <div class="works__pin" id="worksPin">
+      <div class="works__inner">
+      <div class="works__track" id="worksTrack">
+        <figure class="work" data-cat="sauna">
+          <img src="assets/proj/sauna-privilegia.jpg" width="1600" height="1066" alt="Сауна в ЖК «Привилегия»: панорамные полки и подсветка">
+          <figcaption><b>Сауна в ЖК «Привилегия»</b> Панорамные полки, скрытая подсветка</figcaption>
+        </figure>
+        <figure class="work" data-cat="parnaya">
+          <img src="assets/proj/parnaya-kelo.jpg" width="1280" height="1707" alt="Парная из полубревна Кело в посёлке Образцово">
+          <figcaption><b>Парная из полубревна Кело</b> п. Образцово · тёплый свет по периметру</figcaption>
+        </figure>
+        <figure class="work" data-cat="hammam">
+          <img src="assets/proj/hammam-leto.jpg" width="780" height="880" alt="Хаммам в термальном комплексе «Лето»: мрамор и мозаика">
+          <figcaption><b>Хаммам в комплексе «Лето»</b> Мрамор, мозаика, подсветка купола</figcaption>
+        </figure>
+        <figure class="work" data-cat="sauna">
+          <img src="assets/proj/sauna-tuman.jpg" width="835" height="858" alt="Сауна с системой «Туман» в шоуруме в Челябинске">
+          <figcaption><b>Сауна с системой «Туман»</b> Шоурум · Челябинск</figcaption>
+        </figure>
+        <figure class="work" data-cat="parnaya">
+          <img src="assets/proj/bany-belye-rosy.jpg" width="912" height="1216" alt="Парная в частном банном комплексе в посёлке Белые Росы">
+          <figcaption><b>Парная в банном комплексе</b> п. Белые Росы · каменная стена</figcaption>
+        </figure>
+        <figure class="work" data-cat="hammam">
+          <img src="assets/proj/hammam-vavilovets.jpg" width="593" height="968" alt="Хаммам в частном доме в посёлке Вавиловец">
+          <figcaption><b>Хаммам в частном доме</b> п. Вавиловец · стеклянная дверь</figcaption>
+        </figure>
+        <figure class="work" data-cat="parnaya">
+          <img src="assets/proj/buta-spa-muzh.jpg" width="1216" height="701" alt="Парная в мужском отделении «Бута-Спа»">
+          <figcaption><b>Парная в «Бута-Спа»</b> Мужское отделение · реечные стены</figcaption>
+        </figure>
+        <figure class="work" data-cat="sauna">
+          <img src="assets/proj/sauna-termolipa.jpg" width="1213" height="928" alt="Сауна в отделке термолипой в посёлке Олимпийский">
+          <figcaption><b>Сауна в термолипе</b> п. Олимпийский · мягкий свет</figcaption>
+        </figure>
+        <figure class="work" data-cat="hammam">
+          <img src="assets/proj/hammam-tumanny-les.jpg" width="1600" height="1852" alt="Хаммам «Туманный лес» в термальном комплексе «Лето»">
+          <figcaption><b>Хаммам «Туманный лес»</b> Термальный комплекс «Лето»</figcaption>
+        </figure>
+        <figure class="work" data-cat="parnaya">
+          <img src="assets/proj/parnaya-hvoya.jpg" width="541" height="541" alt="Индивидуальная парная в спа-комплексе «Хвоя»">
+          <figcaption><b>Парная в спа-комплексе «Хвоя»</b> Индивидуальная парная</figcaption>
+        </figure>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЦЕНЫ И СМЕТА: калькулятор + прайс + состав работ в одном блоке -->
+  <section class="price" id="price" aria-labelledby="price-title">
+    <div class="frame">
+      <div class="price__head">
+        <h2 id="price-title">Цены и смета</h2>
+        <p>Выберите формат и площадь · покажем стартовую цену. Точную смету составим после бесплатного замера, она фиксируется в договоре.</p>
+      </div>
+
+      <form class="calc__grid" id="calcForm">
+        <fieldset class="calc__step">
+          <legend>Что делаем</legend>
+          <label class="calc__opt"><input type="radio" name="fmt" value="sauna" data-base="200000" data-name="Отделка сауны" checked><span>Отделка сауны</span></label>
+          <label class="calc__opt"><input type="radio" name="fmt" value="banya" data-base="300000" data-name="Отделка бани"><span>Отделка бани</span></label>
+          <label class="calc__opt"><input type="radio" name="fmt" value="hammam" data-base="300000" data-name="Отделка хаммама"><span>Отделка хаммама</span></label>
+          <label class="calc__opt"><input type="radio" name="fmt" value="smart" data-base="450000" data-name="Умная сауна"><span>Умная сауна</span></label>
+          <label class="calc__opt"><input type="radio" name="fmt" value="snow" data-base="1650000" data-name="Снежная комната"><span>Снежная комната</span></label>
+          <label class="calc__opt"><input type="radio" name="fmt" value="build" data-base="2500000" data-name="Строительство бани с нуля"><span>Строительство бани с нуля</span></label>
+        </fieldset>
+
+        <div class="calc__where">
+          <label class="calc__area" for="calcArea">
+            <span>Площадь</span>
+            <output id="calcAreaOut" for="calcArea">10 м²</output>
+          </label>
+          <input type="range" id="calcArea" name="area" min="4" max="40" step="1" value="10">
+          <p class="calc__hint">Если пока не знаете точную площадь, ничего страшного, уточним на замере.</p>
+
+          <div class="calc__out" aria-live="polite">
+            <p class="calc__outSum" id="calcSum">от 200 000 ₽</p>
+            <p class="calc__outNote" id="calcNote">Отделка сауны · 10 м². Стартовая цена по прайсу; точную смету составим после бесплатного замера, она фиксируется в договоре.</p>
+            <div class="calc__actions">
+              <a class="btn" id="calcWa" href="https://wa.me/79823657286" rel="noopener">Отправить в WhatsApp</a>
+              <a class="hero__arrow" href="tel:+79000930148">или позвонить</a>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="price__body">
+        <dl class="price__list">
+          <div class="price__row"><dt class="price__name">Дизайн-проект</dt><dd class="price__note">3D-визуализация, планировка, раскладка</dd><dd class="price__sum">от 2 500 ₽</dd></div>
+          <div class="price__row"><dt class="price__name">Отделка сауны</dt><dd class="price__note">Демонтаж, утепление, вентиляция, вагонка, полки, свет, воск или масло</dd><dd class="price__sum">от 200 000 ₽</dd></div>
+          <div class="price__row"><dt class="price__name">Отделка бани</dt><dd class="price__note">Вагонка, полки, печь, вентиляция, покрытие воском или маслом</dd><dd class="price__sum">от 300 000 ₽</dd></div>
+          <div class="price__row"><dt class="price__name">Отделка хаммама</dt><dd class="price__note">Гидроизоляция, мозаика, лежаки с подогревом, парогенератор, свет</dd><dd class="price__sum">от 300 000 ₽</dd></div>
+          <div class="price__row"><dt class="price__name">Умная сауна</dt><dd class="price__note">Управление температурой, светом, вентиляцией и музыкой с голоса и из приложения</dd><dd class="price__sum">от 450 000 ₽</dd></div>
+          <div class="price__row"><dt class="price__name">Снежная комната</dt><dd class="price__note">Минусовая зона рядом с парной: стены и потолок из снега и льда, контрастный душ</dd><dd class="price__sum">от 1 650 000 ₽</dd></div>
+          <div class="price__row"><dt class="price__name">Строительство бани</dt><dd class="price__note">Фундамент, стены, отделка, печь, сантехника и электрика</dd><dd class="price__sum">от 2 500 000 ₽</dd></div>
+          <div class="price__row price__row--small"><dt class="price__name">Замена печи</dt><dd class="price__note">Подбор и монтаж</dd><dd class="price__sum">от 20 000 ₽</dd></div>
+          <div class="price__row price__row--small"><dt class="price__name">Обслуживание хаммама</dt><dd class="price__note">Плановое обслуживание и уход за хаммамом после сдачи объекта</dd><dd class="price__sum">от 10 000 ₽</dd></div>
+        </dl>
+        <aside class="price__terms">
+          <p class="price__termsTitle">Как считаем</p>
+          <ol class="price__termsList">
+            <li>Замер и смета бесплатные, выезжаем по Челябинску и области.</li>
+            <li>Отделка занимает 2–6 недель, строительство бани, от 1 до 3 месяцев.</li>
+            <li>Оплата поэтапная: предоплата по договору, остаток после подписания акта.</li>
+            <li>Работаем по договору, принимаем наличные и безналичный расчёт.</li>
+          </ol>
+          <a class="price__cta" href="tel:+79000930148">
+            <span>Посчитать объект</span>
+            <span class="price__ctaTel">+7 900 093-01-48</span>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОТЗЫВЫ: все отзывы из 2ГИС и Яндекс.Карт; 5 страниц по 6 в 3 колонки, на телефоне по 2 -->
+  <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="frame">
+      <div class="reviews__grid">
+        <div class="reviews__head">
+          <h2 id="reviews-title">Отзывы</h2>
+          <div class="reviews__meta">
+            <a class="reviews__rating" href="https://2gis.ru/chelyabinsk/firm/70000001055226587" rel="noopener">
+              <b>5,0</b><span>2ГИС · 22 отзыва</span>
+            </a>
+            <a class="reviews__rating" href="https://yandex.ru/maps/org/217155268492/reviews/" rel="noopener">
+              <b>4,6</b><span>Яндекс.Карты · 8 отзывов</span>
+            </a>
+          </div>
+          <p class="reviews__note">Все отзывы — из карточек компании в 2ГИС и Яндекс.Картах, без правок.</p>
+        </div>
+
+        <div class="reviews__carousel" id="reviewsCarousel" role="region" aria-roledescription="карусель" aria-label="Отзывы клиентов">
+          <div class="reviews__viewport" id="reviewsViewport" tabindex="0" data-ui>
+            <div class="reviews__track" id="reviewsTrack">
+              <div class="reviews__slide" role="group" aria-label="Отзывы 1 из 5">
+                <div class="reviews__col">
+                  <blockquote class="review">
+                  <p>Заказал отделку сауны в доме. Получилось еще круче, чем ожидал. Особенно понравился подход рабочей бригады, приезжают строго во время, к работе дотошны и кропотливы. Современное оборудование, чисты и опрятны, на территории аккуратны!! Благодарю!!!</p>
+                  <footer><span class="review__name">Андрей Катаев</span><span class="review__src">2ГИС · 22 июня 2025</span></footer>
+                  </blockquote>
+                  <blockquote class="review">
+                  <p>Отличная организация, сотрудничали с ней. Грамотные специалисты, индивидуальный подход к каждому клиенту. Однозначно рекомендую</p>
+                  <footer><span class="review__name">Дмитрий Юрчук</span><span class="review__src">Яндекс · 23 декабря 2023</span></footer>
+                  </blockquote>
+                </div>
+                <div class="reviews__col">
+                  <blockquote class="review">
+                  <p>Купили готовую баню, размером 2*3. Паримся и наслаждаемся. Ребятам спасибо, выполнена на совесть.</p>
+                  <footer><span class="review__name">Орехов Николай</span><span class="review__src">Яндекс · 15 мая 2022</span></footer>
+                  </blockquote>
+                  <blockquote class="review">
+                  <p>Во-первых, я хотел бы отметить, что строители проявили высокую компетентность и опыт в выборе материалов и конструкции бани. Они помогли мне определиться с размерами и расположением бани на участке, а также предложили различные варианты отделки и дизайна.</p>
+                  <footer><span class="review__name">Станислав</span><span class="review__src">2ГИС · 27 сентября 2023</span></footer>
+                  </blockquote>
+                </div>
+                <div class="reviews__col">
+                  <blockquote class="review">
+                  <p>Благодарю за качественную и быструю работу по отделке парилки и предбанника! Материалы заказали сами по цене ниже рыночной! В офисе большой выбор материалов, можно вживую выбрать подходящий! Парилку оценили на 5 баллов вся семья и гости!</p>
+                  <footer><span class="review__name">Олег Пантелеев</span><span class="review__src">Яндекс · 22 декабря 2023</span></footer>
+                  </blockquote>
+                  <blockquote class="review">
+                  <p>Спасибо Николаю за консультацию по выбору материалов для бани. Всё подсказали-рассказали грамотно. Рекомендую!</p>
+                  <footer><span class="review__name">Дмитрий Р.</span><span class="review__src">2ГИС · 15 марта 2025</span></footer>
+                  </blockquote>
+                </div>
+              </div>
+              <div class="reviews__slide" role="group" aria-label="Отзывы 2 из 5">
+                <div class="reviews__col">
+                  <blockquote class="review">
+                  <p>Заказали отделку парилки в готовой бане, все сделали отлично единственное долго ждали ребят пока они освободятся, но результат радует. Спасибо большо</p>
+                  <footer><span class="review__name">Apple User</span><span class="review__src">2ГИС · 30 января 2023</span></footer>
+                  </blockquote>
+                  <blockquote class="review">
+                  <p>Обратились за отделкой сауны, по рекомендации. Ценник оправданный для такого уровня качества, поэтому я работой и качеством материалов, определенно довольна осталась. Консультант помог сделать правильный выбор, за что ему отдельное, большое спасибо.</p>
+                  <footer><span class="review__name">Екатерина С.</span><span class="review__src">2ГИС · 29 августа 2025</span></footer>
+                  </blockquote>
+                </div>
+                <div class="reviews__col">
+                  <blockquote class="review">
+                  <p>Спасибо ребятам, выполнили отделку парилки, все гости удивляются !!! А некоторые уже хотят так же.</p>
+                  <footer><span class="review__name">Алексей Иванов</span><span class="review__src">2ГИС · 12 января 2023</span></footer>
+                  </blockquote>
+                  <blockquote class="review">
+                  <p>В целом, строительство бани - это сложный и ответственный процесс, который требует профессиональных знаний и опыта. Рекомендую обратиться к специалистам, чтобы получить качественную и надежную баню, которая будет приносить удовольствие и пользу на протяжении многих лет.</p>
+                  <footer><span class="review__name">Антонио</span><span class="review__src">2ГИС · 27 сентября 2023</span></footer>
+                  </blockquote>
+                </div>
+                <div class="reviews__col">
+                  <blockquote class="review">
+                  <p>Заказывал отделку бани под ключ остался в полном восторге. Мастера порекомендовали, привезли и смонтировали лучшие материалы. Баня приятно пахнет и радует своим дизайном. Спасибо за профессионализм!</p>
+                  <footer><span class="review__name">Дмитрий Борунов</span><span class="review__src">2ГИС · 24 июня 2025</span></footer>
+                  </blockquote>
+                  <blockquote class="review">
+                  <p>Купили готовую баньку 2х4, не стали ждать. Теперь довольные ходим в баньку. Ребята молодцы качество работы и материалов на высоте. Дай Бог вам процветания!!</p>
+                  <footer><span class="review__name">Николай Орехов</span><span class="review__src">2ГИС · 5 мая 2022</span></footer>
+                  </blockquote>
+                </div>
+              </div>
+              <div class="reviews__slide" role="group" aria-label="Отзывы 3 из 5">
+                <div class="reviews__col">
+                  <blockquote class="review">
+                  <p>Отличный подход к делу, оперативный выезд на объект, подробный расчет сметы на работы, полезные рекомендации от специалистов своего дела.</p>
+                  <footer><span class="review__name">Сергей Суколен</span><span class="review__src">2ГИС · 5 мая 2023</span></footer>
+                  </blockquote>
+                  <blockquote class="review">
+                  <p>Проехали с супругой несколько производителей бань. Остановились случайно на бане с флагом, зашли, посмотрели заказали. Качественные материалы, ребята профи чувствуется опыт. Из наличия немного, но на заказ много проектов.</p>
+                  <footer><span class="review__name">Трофим трофим</span><span class="review__src">2ГИС · 31 июля 2022</span></footer>
+                  </blockquote>
+                </div>
+                <div class="reviews__col">
+                  <blockquote class="review">
+                  <p>Большой выбор материалов древесины, оформления и дизайна. Созванивались несколько раз, все объясняли доходчиво и подробно. Видно, что команда давно работает в этой области. Замерщик приехал позже назначенного времени за 30 минут, но объяснил это тем, что очень много вызовов. Но это мелочь. Монтажники шустрые, а главное работают качественно. После себя все убрали – такое не часто встретишь. Мы выбрали стены и полки из липы и нам очень нравится. Муж оценил и я тоже!</p>
+                  <footer><span class="review__name">Валентина Рубцова</span><span class="review__src">2ГИС · 20 января 2025</span></footer>
+                  </blockquote>
+                </div>
+                <div class="reviews__col">
+                  <blockquote class="review">
+                  <p>Все отлично! Спасибо за качественную работу</p>
+                  <footer><span class="review__name">Инна Инна</span><span class="review__src">2ГИС · 15 февраля 2024</span></footer>
+                  </blockquote>
+                  <blockquote class="review">
+                  <p>Я был очень удивлён быстротой выполнения своей работы.Строители сделали всё качественно и быстро.Всё было на высшем уровне.Спасибо большое вам ребята!</p>
+                  <footer><span class="review__name">Вадрон Вася</span><span class="review__src">2ГИС · 11 января 2024</span></footer>
+                  </blockquote>
+                  <blockquote class="review">
+                  <p>Отличные парни. Сделали на совесть. Работали от души. Рекомендую</p>
+                  <footer><span class="review__name">Сибай</span><span class="review__src">Яндекс · 25 июля 2022</span></footer>
+                  </blockquote>
+                </div>
+              </div>
+              <div class="reviews__slide" role="group" aria-label="Отзывы 4 из 5">
+                <div class="reviews__col">
+                  <blockquote class="review">
+                  <p>Я была приятно удивлена скоростью выполнения работ. Строители работали эффективно и организованно, что позволило им закончить строительство бани в оговоренные сроки.</p>
+                  <footer><span class="review__name">Наталья Иванова</span><span class="review__src">2ГИС · 27 сентября 2023</span></footer>
+                  </blockquote>
+                  <blockquote class="review">
+                  <p>Заказал отделку сауны в доме у ребят. Мастера своего дела. Бригада приехала с современным оборудованием, чистые, аккуратные. Понравилось пунктуальность и аккуратность в работе. Если Вам нужно качество работы, то Вам сюда!</p>
+                  <footer><span class="review__name">Андрей К.</span><span class="review__src">Яндекс · 22 июня 2025</span></footer>
+                  </blockquote>
+                </div>
+                <div class="reviews__col">
+                  <blockquote class="review">
+                  <p>Заказали баню в октябре прошлого года. Долго искали производителя. Хотелось качественно и надолго. Остановились на этой компании. Думаю, что не прогадали. После оформления заказа через 3 недели банька уже стояла на месте. Мы с супругом в восторге. Это не баня - сказка! Все сделано качественно и с душой. Отдыхать здесь одно удовольствие! Ребята, спасибо! Рекомендуем!</p>
+                  <footer><span class="review__name">Ольга Бондарева</span><span class="review__src">2ГИС · 15 февраля 2023</span></footer>
+                  </blockquote>
+                </div>
+                <div class="reviews__col">
+                  <blockquote class="review">
+                  <p>заказали баню у ребят, результатом довольны, ребята профи своего дела</p>
+                  <footer><span class="review__name">Трофим т.</span><span class="review__src">Яндекс · 31 июля 2022</span></footer>
+                  </blockquote>
+                  <blockquote class="review">
+                  <p>Заказали отделку бани, созвонились, люди приехали, мы все обсудили, цена маленькая для такой бани, и сделали её за кратчайшие сроки, качество огонь, спасибо!</p>
+                  <footer><span class="review__name">Илья Доминиров</span><span class="review__src">2ГИС · 4 марта 2023</span></footer>
+                  </blockquote>
+                  <blockquote class="review">
+                  <p>Отличная компания и грамотные менеджеры</p>
+                  <footer><span class="review__name">Станислав Юкиш</span><span class="review__src">Яндекс · 14 октября 2023</span></footer>
+                  </blockquote>
+                </div>
+              </div>
+              <div class="reviews__slide" role="group" aria-label="Отзывы 5 из 5">
+                <div class="reviews__col">
+                  <blockquote class="review">
+                  <p>Сделали красиво и качественно, спасибо ребятам, успели к 8-му марта !!</p>
+                  <footer><span class="review__name">Илья Макаренко</span><span class="review__src">2ГИС · 6 марта 2023</span></footer>
+                  </blockquote>
+                  <blockquote class="review">
+                  <p>Спасибо ребята, сделали красиво и качественно!!!</p>
+                  <footer><span class="review__name">Дина Орехова</span><span class="review__src">2ГИС · 26 марта 2023</span></footer>
+                  </blockquote>
+                  <blockquote class="review">
+                  <p>Баня получилась супер, не зря обратились по рекомендациям знакомым. Мне ответили на все вопросы и объяснили то, чего не знал. Одним словом люди работают на качество)</p>
+                  <footer><span class="review__name">Егор Филатов</span><span class="review__src">2ГИС · 26 февраля 2024</span></footer>
+                  </blockquote>
+                </div>
+                <div class="reviews__col">
+                  <blockquote class="review">
+                  <p>Лучшая компания в городе! Только здесь нам сделали результат, который мы очень хотели. С нетерпением ждали нашу баню и получили просто нереальную баню. Огромное спасибо, советую!</p>
+                  <footer><span class="review__name">Женя</span><span class="review__src">2ГИС · 4 декабря 2024</span></footer>
+                  </blockquote>
+                  <blockquote class="review">
+                  <p>Ребята сделали всё качественно и в срок. Все пожелания и нюансы были согласованы на начальном этапе и на завершении получилась отличная парная! Спасибо за проделанную работу! Однозначно всем рекомендую!</p>
+                  <footer><span class="review__name">Марат кануков</span><span class="review__src">Яндекс · 28 августа 2025</span></footer>
+                  </blockquote>
+                </div>
+                <div class="reviews__col">
+                  <blockquote class="review">
+                  <p>Работа выполнена быстро и главное качество.Не скажу,что получилось дёшево,но на этапе обсуждения договорились,что на материалах экономить не будем. Понравился профессиональнальный подход к делу - никаких лишних &quot;телодвижений&quot;. Организация на высоком уровне. На всё вопросы получены исчерпывающие ответы. Напишу главное,что я довольна выполненой работой!</p>
+                  <footer><span class="review__name">Карина лин</span><span class="review__src">2ГИС · 16 сентября 2025</span></footer>
+                  </blockquote>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="reviews__controls">
+            <button class="reviews__arrow" id="reviewsPrev" type="button" aria-label="Предыдущие отзывы">←</button>
+            <p class="reviews__count" id="reviewsCount" aria-live="polite">1 / 5</p>
+            <button class="reviews__arrow" id="reviewsNext" type="button" aria-label="Следующие отзывы">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭТАПЫ: пин-скролл по одному этапу (десктоп), финал «Сдача» выделен -->
+  <section class="steps" id="steps" aria-labelledby="steps-title">
+    <div class="steps__pin" id="stepsPin">
+      <div class="frame">
+        <h2 id="steps-title">Как мы работаем</h2>
+        <div class="steps__grid">
+          <div class="steps__aside">
+            <p class="steps__now" id="stepsNow" aria-hidden="true">Замер</p>
+            <div class="steps__bar" aria-hidden="true"><span id="stepsBar"></span></div>
+            <p class="steps__cue">Листайте · этапы подсвечиваются по ходу</p>
+          </div>
+          <ol class="steps__list" id="stepsList">
+            <li class="step is-on">
+              <h3>Замер</h3>
+              <p>Приезжаем на объект, измеряем помещения и считаем объёмы. Выезд и смета бесплатные.</p>
+            </li>
+            <li class="step">
+              <h3>Проект</h3>
+              <p>Планировка, оборудование, визуализация и раскладка материалов. Согласуем до старта работ.</p>
+            </li>
+            <li class="step">
+              <h3>Договор</h3>
+              <p>Фиксируем объёмы, сроки и смету без скрытых доплат. Одна бригада ведёт один объект. Оплата поэтапная.</p>
+            </li>
+            <li class="step step--final">
+              <h3>Сдача</h3>
+              <p>Убираем объект, вывозим оборудование, подписываем акт и даём гарантию 2 года.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="steps__facts">
+          <p><b data-count="150" data-suffix="+">150+</b><span>построенных объектов</span></p>
+          <p><b data-count="200" data-suffix="+">200+</b><span>проектов</span></p>
+          <p><b data-count="8">8</b><span>регионов присутствия</span></p>
+          <p><b>5,0</b><span>рейтинг в 2ГИС, 22 отзыва</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="frame">
+      <div class="faq__head">
+        <h2 id="faq-title">Вопросы и ответы</h2>
+        <p>Собрали то, что чаще всего спрашивают перед заказом. Не нашли ответ, напишите или позвоните.</p>
+      </div>
+
+      <div class="faq__list">
+        <details class="faq__item" open>
+          <summary>В чём разница между русской баней и финской сауной?</summary>
+          <p>Главное различие, в температуре и влажности. В русской бане влажный пар: 60–70 °C и влажность 50–70%, для неё лучше подходят лиственные породы, липа, осина. В финской сауне воздух сухой и горячий: 80–110 °C при влажности 5–15%, здесь используют хвойные породы (кедр) или абаш. Мы строим оба типа и поможем выбрать под ваши предпочтения.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Сколько времени занимает строительство или отделка?</summary>
+          <p>Строительство бани под ключ с нуля, в среднем от 1 до 3 месяцев. Отделка готового сруба или помещения под парную, сауну или хаммам, от 2 до 6 недель. Точные сроки фиксируются в договоре; по ходу работ вы получаете ежедневные фотоотчёты.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Вы работаете по договору? Какая оплата?</summary>
+          <p>Да, работаем официально по договору: в нём фиксируются объёмы работ, материалы, сроки и смета без скрытых доплат. Оплата поэтапная, предоплата по условиям договора и остаток после подписания акта выполненных работ. Принимаем наличные и безналичный расчёт.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Какую гарантию вы даёте на работы?</summary>
+          <p>Гарантия на все выполненные работы, 2 года, этот пункт обязательно прописывается в договоре. После сдачи объекты можно обслуживать и после гарантийного срока.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Можно ли заказать только дизайн-проект, без ремонта?</summary>
+          <p>Да, разрабатываем индивидуальные дизайн-проекты бань, саун и хаммамов отдельно от строительных работ: 3D-визуализация, планировочные решения, схемы раскладки материалов и спецификация. Реализовать проект можно с нами или с другой бригадой.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Делаете ли «умные» сауны с голосовым управлением?</summary>
+          <p>Да, комплектуем сауны системой «Умный дом»: температура, освещение, вентиляция и музыка управляются с голоса или через приложение на смартфоне. Стоимость интеграции, от 450 000 ₽.</p>
+        </details>
+        <details class="faq__item">
+          <summary>В каких регионах вы работаете?</summary>
+          <p>Компания работает в 8 регионах: Челябинск и Челябинская область, Екатеринбург, Тюмень, Курган, Уфа, Москва и другие города России. Реализованы проекты в Республике Татарстан, включая глэмпинг «Бушидо-Парк», и в Самарской области. Возможность выезда в ваш город уточните у менеджера.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Нужно ли разрешение на строительство бани на участке?</summary>
+          <p>Для отдельно стоящей бани для личного пользования разрешение не требуется, но важно соблюдать противопожарные нормы и отступы от границ участка и соседних построек, обычно не менее 3–5 метров. Если баня часть жилого дома или коммерческий объект, требования могут отличаться. Консультируем по нормам ещё на этапе замера.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="frame">
+      <h2 id="contact-title">Скажите, что задумали</h2>
+      <a class="contact__tel" href="tel:+79000930148">+7 900 093-01-48</a>
+      <div class="contact__cols">
+        <p>Челябинск, ул. Братьев Кашириных, 73, первый этаж</p>
+        <p><a href="mailto:a-bani174@mail.ru">a-bani174@mail.ru</a></p>
+        <p>
+          <a href="https://wa.me/79823657286" rel="noopener">WhatsApp</a> ·
+          <a href="https://t.me/wwp174" rel="noopener">Telegram</a> ·
+          <a href="https://max.ru/u/f9LHodD0cOJdv8OgYQKpprpW3AkXQVO7s26uGMLIigUJfkaJOo4yhcatosg" rel="noopener">MAX</a> ·
+          <a href="https://vk.ru/otdelka_bani_cheliabinsk" rel="noopener">ВКонтакте</a>
+        </p>
+      </div>
+      <p class="contact__geo">Выезжаем в Челябинск и область, Екатеринбург, Тюмень, Курган, Уфу, Москву и другие регионы России.</p>
+    </div>
+  </section>
+
+  <footer class="foot frame">
+    <p class="foot__name">ВО</p>
+    <p>ООО «ВО» · ИНН 7448259633 · КПП 744701001 · 454016, Челябинск, ул. Братьев Кашириных, 73.<br>
+      Информация на сайте не является публичной офертой. Демонстрационный макет новой главной.
+      Фотографии · объекты компании с otdelka-bany.ru.</p>
+  </footer>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>
