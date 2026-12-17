@@ -743,6 +743,11 @@ section h2 {
 .reviews__count { font-size: var(--fs-ui); color: var(--ink-mute); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) {
   .reviews__carousel { scroll-behavior: auto; }
+  /* лента работ без движения: те же обёртки, что и на ≤980px, иначе карточки обрезаны overflow: clip */
+  .works__pin { height: auto; overflow: visible; padding: 0 0 2.5rem; }
+  .works__inner { position: static; }
+  .works__track { transform: none !important; flex-wrap: wrap; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work { flex: none; }
 }
 
 /* ---------- этапы: скролл-подсветка, финал «Сдача» выделен ---------- */

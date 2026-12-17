@@ -58,6 +58,7 @@
         p.classList.add('is-visible');
       } else {
         p.classList.remove('is-visible');
+        if (i !== prevPic) p.classList.remove('is-prev');
       }
     });
     prevPic = idx;
@@ -129,9 +130,9 @@
       e.preventDefault();
       const now = performance.now();
       if (now < wheelLock) return;
-      wheelLock = now + 420;
       wheelAcc += e.deltaY;
       if (Math.abs(wheelAcc) < 20) return;
+      wheelLock = now + 420;
       wheelAcc = 0;
       goTo(curIdx + dir, true);
     }, { passive: false });
@@ -148,7 +149,7 @@
     if (!lineSection) return;
     if (pinQuery.matches) {
       onLineScroll();
-    } else if ('IntersectionObserver' in window) {
+    } else if ('IntersectionObserver' in window && !lineIO) {
       if (lineIO) lineIO.disconnect();
       lineIO = new IntersectionObserver((entries) => {
         entries.forEach((e) => { if (e.isIntersecting) activate(items.indexOf(e.target)); });
@@ -262,9 +263,9 @@
       e.preventDefault();
       const now = performance.now();
       if (now < stepsWheelLock) return;
-      stepsWheelLock = now + 420;
       stepsWheelAcc += e.deltaY;
       if (Math.abs(stepsWheelAcc) < 20) return;
+      stepsWheelLock = now + 420;
       stepsWheelAcc = 0;
       goStepUnit(stepUnit + dir, true);
     }, { passive: false });
@@ -275,7 +276,7 @@
     if (!stepsSection || !S) return;
     if (pinQuery.matches) {
       onStepsScroll();
-    } else if ('IntersectionObserver' in window) {
+    } else if ('IntersectionObserver' in window && !stepsIO) {
       if (stepsIO) stepsIO.disconnect();
       stepsIO = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
@@ -381,7 +382,6 @@
     const sum = document.getElementById('calcSum');
     const note = document.getElementById('calcNote');
     const wa = document.getElementById('calcWa');
-    const fmtName = (input) => input.closest('.calc__opt').querySelector('span').textContent.trim();
     const selected = () => calcForm.querySelector('input[name="fmt"]:checked');
     const rub = (n) => n.toLocaleString('ru-RU') + '\u00a0₽';
 
@@ -389,7 +389,7 @@
       const input = selected();
       if (!input) return;
       const base = Number(input.dataset.base) || 0;
-      const name = input.dataset.name || fmtName(input);
+      const name = input.dataset.name || '';
       const a = Number(area.value);
       areaOut.textContent = `${a} м²`;
       const total = base;
@@ -440,9 +440,9 @@
     const rvFlat = rvSource.flat();
     const rvCfg = () => {
       const w = window.innerWidth;
-      if (w <= 720) return { cols: 1, per: 2 };
-      if (w <= 1080) return { cols: 2, per: 6 };
-      return { cols: 3, per: 6 };
+      if (w <= 720) return { cols: 1 };
+      if (w <= 1080) return { cols: 2 };
+      return { cols: 3 };
     };
     let rvSlides = [];
     let rvIdx = 0;
@@ -453,7 +453,7 @@
       if (rvCount) rvCount.textContent = `${rvIdx + 1} / ${rvSlides.length}`;
     };
     const rvBuild = () => {
-      const { cols, per } = rvCfg();
+      const { cols } = rvCfg();
       const prev = rvSlides.length ? rvIdx : 0;
       const slides = [];
       if (cols === 1) {
