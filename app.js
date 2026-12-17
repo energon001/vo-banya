@@ -383,7 +383,7 @@
     const wa = document.getElementById('calcWa');
     const fmtName = (input) => input.closest('.calc__opt').querySelector('span').textContent.trim();
     const selected = () => calcForm.querySelector('input[name="fmt"]:checked');
-    const rub = (n) => n.toLocaleString('ru-RU').replace(/\s/g, '\u00a0') + '\u00a0₽';
+    const rub = (n) => n.toLocaleString('ru-RU') + '\u00a0₽';
 
     const update = () => {
       const input = selected();
