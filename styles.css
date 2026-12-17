@@ -1180,12 +1180,13 @@ section h2 {
 /* ---------- страница «Полезное о бане» ---------- */
 
 .page-hero { position: relative; min-height: clamp(520px, 78svh, 780px); display: flex; align-items: flex-end; overflow: hidden; background: var(--surface); }
+.fold .page-hero { flex: 1 1 0; min-height: 0; }
 .page-hero__photo { position: absolute; inset: 0; z-index: 0; }
 .page-hero__photo::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, rgba(11, 9, 6, 0.94) 0%, rgba(11, 9, 6, 0.62) 48%, rgba(11, 9, 6, 0.22) 100%); /* taste-skill-ignore: neutral scrim under text on a photo */ }
 .page-hero__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .page-hero__photo img.page-hero__media { z-index: 0; }
 .page-hero__photo video.page-hero__media { z-index: 1; }
-.page-hero__inner { position: relative; z-index: 1; width: 100%; padding-top: clamp(4rem, 12svh, 8rem); padding-bottom: clamp(2rem, 6svh, 4rem); }
+.page-hero__inner { position: relative; z-index: 1; width: 100%; padding-top: clamp(2.5rem, 9svh, 8rem); padding-bottom: clamp(1.25rem, 4svh, 3.5rem); }
 .page-hero__inner h1 { font-family: var(--head); font-size: var(--fs-display); font-weight: 500; line-height: 0.92; letter-spacing: -0.018em; }
 .page-hero__lead { margin-top: clamp(1rem, 2.5svh, 1.5rem); font-size: var(--fs-lead); line-height: 1.5; color: var(--ink-soft); max-width: 54ch; }
 @media (prefers-reduced-motion: reduce) { .page-hero__photo video.page-hero__media { display: none; } }
@@ -1228,6 +1229,15 @@ section h2 {
 .post__figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; border-radius: 3px; }
 .post__figure figcaption { margin-top: 0.5rem; font-size: var(--fs-small); color: var(--ink-mute); line-height: 1.45; }
 
+.page-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.page-facts b { font-size: var(--fs-h3); line-height: 1.05; }
+.page-facts p { min-width: 0; }
+
+@media (max-width: 980px) {
+  .page-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-facts p:last-child { grid-column: 1 / -1; }
+}
+
 @media (max-width: 980px) {
   .guide { grid-template-columns: 1fr; gap: 2rem; }
   .guide__aside { position: static; max-height: none; overflow: visible; }
@@ -1235,7 +1245,10 @@ section h2 {
 }
 
 @media (max-width: 720px) {
-  .page-hero { min-height: clamp(480px, 82svh, 680px); }
+  .page-hero { min-height: clamp(440px, 72svh, 620px); }
+  .page-hero__inner { padding-top: 1.75rem; padding-bottom: 1.4rem; }
+  .page-facts b { font-size: var(--fs-sm-head); line-height: 1.1; }
+  .page-facts span { font-size: var(--fs-small); }
   .guide__groupLinks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .guide__groupTitle { font-size: var(--fs-h3); }
   .post__title { font-size: var(--fs-sm-head); }
@@ -1247,4 +1260,24 @@ section h2 {
   .post__table tbody tr:first-child { margin-top: 0.4rem; }
   .post__table td { padding: 0.2rem 0; }
   .post__table td::before { content: attr(data-label) ": "; color: var(--ink-mute); }
+}
+
+
+@media (max-height: 520px) {
+  .page-hero__inner { padding-top: 0.8rem; padding-bottom: 0.7rem; }
+  .page-hero__inner h1 { font-size: var(--fs-h2); }
+  .page-hero__lead { margin-top: 0.45rem; font-size: var(--fs-body); line-height: 1.35; }
+  .fold .page-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: 0.5rem; padding-bottom: 0.65rem; }
+  .page-facts p:last-child { grid-column: auto; }
+  .page-facts b { font-size: var(--fs-sm-head); line-height: 1.1; }
+  .page-facts span { font-size: var(--fs-small); }
+}
+
+@media (max-width: 380px) and (max-height: 640px) {
+  .page-hero__inner { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+  .page-hero__inner h1 { font-size: var(--fs-h3); }
+  .page-hero__lead { margin-top: 0.5rem; font-size: var(--fs-body); line-height: 1.35; }
+  .fold .page-facts { padding-top: 0.5rem; padding-bottom: 0.7rem; gap: 0.4rem 0.8rem; }
+  .page-facts b { font-size: var(--fs-body); line-height: 1.15; }
+  .page-facts span { font-size: 0.75rem; }
 }
