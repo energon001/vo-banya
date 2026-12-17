@@ -742,6 +742,7 @@ section h2 {
 .reviews__arrow:hover { background: var(--gold); color: var(--gold-ink); transform: translateY(-1px); }
 .reviews__count { font-size: var(--fs-ui); color: var(--ink-mute); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .reviews__carousel { scroll-behavior: auto; }
   /* лента работ без движения: те же обёртки, что и на ≤980px, иначе карточки обрезаны overflow: clip */
   .works__pin { height: auto; overflow: visible; padding: 0 0 2.5rem; }

@@ -156,7 +156,6 @@
       if (lineIO) { lineIO.disconnect(); lineIO = null; }
       onLineScroll();
     } else if ('IntersectionObserver' in window && !lineIO) {
-      if (lineIO) lineIO.disconnect();
       lineIO = new IntersectionObserver((entries) => {
         entries.forEach((e) => { if (e.isIntersecting) activate(items.indexOf(e.target)); });
       }, { rootMargin: '-40% 0px -45% 0px', threshold: 0 });
@@ -165,14 +164,7 @@
   }
 
   activate(0);
-  if (pinQuery.matches) {
-    startLine();
-  } else if ('IntersectionObserver' in window && items.length) {
-    lineIO = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) activate(items.indexOf(e.target)); });
-    }, { rootMargin: '-40% 0px -45% 0px', threshold: 0 });
-    items.forEach((el) => lineIO.observe(el));
-  }
+  startLine();
   pinQuery.addEventListener('change', startLine);
 
   /* ---------- этапы: пин-скролл по одному этапу (модель «Пяти форматов») ---------- */
@@ -285,7 +277,6 @@
       if (stepsIO) { stepsIO.disconnect(); stepsIO = null; }
       onStepsScroll();
     } else if ('IntersectionObserver' in window && !stepsIO) {
-      if (stepsIO) stepsIO.disconnect();
       stepsIO = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
           if (!e.isIntersecting) return;
@@ -572,7 +563,7 @@
     if ('IntersectionObserver' in window) {
       const rvo = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) { rvPaused = false; rvSchedule(); }
+          if (e.isIntersecting) { rvSchedule(); }
           else { clearTimeout(rvTimer); }
         });
       }, { threshold: 0.15 });
