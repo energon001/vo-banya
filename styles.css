@@ -211,7 +211,7 @@ section h2 {
   padding-bottom: clamp(0.75rem, 2svh, 1.5rem);
   background: var(--bg);
 }
-.fold .facts { flex: 0 0 auto; padding-top: clamp(2.5rem, 8svh, 5.5rem); }
+.fold .facts { flex: 0 0 auto; padding-top: clamp(2.5rem, 8svh, 5.5rem); padding-bottom: clamp(1.25rem, 4svh, 3rem); }
 .facts p { display: flex; flex-direction: column; gap: 0.15rem; }
 .facts b {
   font-family: var(--head);
@@ -1095,12 +1095,12 @@ section h2 {
   .hero__row { margin-top: 0.5rem; }
   .hero__row .btn { min-height: 40px; padding: 0 1.1rem; }
   .hero__vlabel { display: none; }
-  .fold .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .fold .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 0.5rem; padding-bottom: 1rem; }
   .fold .facts span { font-size: 0.75rem; }
 }
 
 @media (max-width: 720px) {
-  .fold .facts { padding-top: clamp(1.25rem, 3svh, 2rem); }
+  .fold .facts { padding-top: clamp(1.25rem, 3svh, 2rem); padding-bottom: clamp(1.25rem, 3.5svh, 2rem); }
 }
 
 /* короткие десктопные окна (1280×600 и ниже): hero ужимается, факты остаются в первом экране */
@@ -1111,7 +1111,7 @@ section h2 {
   .hero__row { margin-top: 0.75rem; }
   .hero__row .btn { min-height: 44px; padding: 0 1.4rem; }
   .hero__vlabel { display: none; }
-  .fold .facts { padding-top: 1rem; padding-bottom: 0.6rem; }
+  .fold .facts { padding-top: 1rem; padding-bottom: 1rem; }
   .facts b { font-size: var(--fs-sm-head); }
 }
 
@@ -1122,7 +1122,7 @@ section h2 {
   .hero__lead { font-size: 0.9rem; line-height: 1.35; }
   .hero__row { margin-top: 0.5rem; }
   .hero__row .btn { min-height: 40px; padding: 0 1.1rem; }
-  .fold .facts { padding-top: 0.75rem; padding-bottom: 0.5rem; }
+  .fold .facts { padding-top: 0.75rem; padding-bottom: 1rem; }
   .fold .facts b { font-size: 1.25rem; }
   .fold .facts span { font-size: 0.8rem; }
 }
