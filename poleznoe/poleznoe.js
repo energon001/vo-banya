@@ -11,6 +11,19 @@
   setNavH();
   addEventListener('resize', setNavH);
 
+  if (location.hash) {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) {
+      const settle = () => {
+        setNavH();
+        target.scrollIntoView({ block: 'start', behavior: 'instant' });
+      };
+      if (document.fonts?.ready) document.fonts.ready.then(settle);
+      else setTimeout(settle, 300);
+      addEventListener('load', settle, { once: true });
+    }
+  }
+
   if (heroVideo) {
     if (reduce.matches) heroVideo.pause();
     reduce.addEventListener?.('change', () => {
