@@ -965,7 +965,7 @@ section h2 {
 /* ---------- этапы: пин-скролл по одному этапу (модель «Пяти форматов») ---------- */
 
 @media (min-width: 981px) and (prefers-reduced-motion: no-preference) {
-  .steps { padding-block: 0; height: calc(100svh + 3 * 30svh); }
+  .steps { padding-block: 0; height: calc(100svh + 7 * 30svh); }
   .steps__pin {
     position: sticky;
     top: var(--nav-h, 0px);

@@ -176,7 +176,15 @@
   const stepsPin = document.getElementById('stepsPin');
   const S = steps.length;
   let curStep = 0;
+  let stepUnit = 0;
   const STEPS_SPAN = 0.8;
+  /* «Замер» держим 5 прокруток колеса до перехода к «Проекту», остальные переходы — по одной */
+  const STEP0_SCROLLS = 5;
+  const STEP_UNITS = [0];
+  for (let i = 1; i < S; i++) {
+    STEP_UNITS.push(STEP_UNITS[i - 1] + (i === 1 ? STEP0_SCROLLS : 1));
+  }
+  const STEP_UNITS_TOTAL = Math.max(1, STEP_UNITS[S - 1] || 0);
 
   function stepsGeometry() {
     const navH = navWrap ? navWrap.getBoundingClientRect().height : 0;
@@ -186,17 +194,31 @@
     return { top: r.top, travel: Math.max(1, r.height - pinH), pinH };
   }
 
-  function stepsStateY(i) {
+  function stepsUnitY(u) {
     const g = stepsGeometry();
-    return g.top + scrollY + g.travel * STEPS_SPAN * Math.min(S - 1, Math.max(0, i)) / Math.max(1, S - 1);
+    return g.top + scrollY + g.travel * STEPS_SPAN * Math.min(STEP_UNITS_TOTAL, Math.max(0, u)) / STEP_UNITS_TOTAL;
+  }
+
+  function setStepUnit(u) {
+    u = Math.min(STEP_UNITS_TOTAL, Math.max(0, Math.round(u)));
+    stepUnit = u;
+    let i = 0;
+    for (let k = 1; k < S; k++) if (u >= STEP_UNITS[k]) i = k;
+    curStep = i;
+    steps.forEach((el, k) => el.classList.toggle('is-on', k === i));
+    if (stepsNow) stepsNow.textContent = steps[i].querySelector('h3').textContent;
+    if (stepsBar) {
+      const base = ((i + 1) / S) * 100;
+      const next = (Math.min(S, i + 2) / S) * 100;
+      const span = Math.max(1, (i < S - 1 ? STEP_UNITS[i + 1] : STEP_UNITS[i]) - STEP_UNITS[i]);
+      const frac = i < S - 1 ? (u - STEP_UNITS[i]) / span : 0;
+      stepsBar.style.width = `${base + (next - base) * frac}%`;
+    }
   }
 
   function setStep(i) {
     i = Math.min(S - 1, Math.max(0, i));
-    curStep = i;
-    steps.forEach((el, k) => el.classList.toggle('is-on', k === i));
-    if (stepsNow) stepsNow.textContent = steps[i].querySelector('h3').textContent;
-    if (stepsBar) stepsBar.style.width = `${((i + 1) / S) * 100}%`;
+    setStepUnit(STEP_UNITS[i] || 0);
   }
 
   let stepsScrollTarget = null;
@@ -206,27 +228,27 @@
     clearTimeout(stepsScrollTimer);
   });
 
-  function goStep(i, instant) {
-    i = Math.min(S - 1, Math.max(0, i));
+  function goStepUnit(u, instant) {
+    u = Math.min(STEP_UNITS_TOTAL, Math.max(0, Math.round(u)));
     if (pinQuery.matches) {
       const useInstant = Boolean(instant) || reduce.matches;
-      stepsScrollTarget = i;
+      stepsScrollTarget = u;
       clearTimeout(stepsScrollTimer);
-      window.scrollTo({ top: stepsStateY(i), behavior: useInstant ? 'instant' : 'smooth' });
+      window.scrollTo({ top: stepsUnitY(u), behavior: useInstant ? 'instant' : 'smooth' });
       stepsScrollTimer = setTimeout(() => { stepsScrollTarget = null; }, useInstant ? 80 : 1100);
     }
-    setStep(i);
+    setStepUnit(u);
   }
 
   function onStepsScroll() {
     if (!pinQuery.matches || stepsScrollTarget !== null || !S) return;
     const g = stepsGeometry();
     const p = Math.min(1, Math.max(0, (-g.top) / (g.travel * STEPS_SPAN)));
-    const idx = Math.round(p * (S - 1));
-    if (idx !== curStep) setStep(idx);
+    const u = Math.round(p * STEP_UNITS_TOTAL);
+    if (u !== stepUnit) setStepUnit(u);
   }
 
-  /* один оборот колеса = один этап, пока блок прилип; на первом/последнем отпускает */
+  /* один оборот колеса = один шаг прокрута, пока блок прилип; на краях отпускает */
   let stepsWheelAcc = 0;
   let stepsWheelLock = 0;
   if (stepsSection && S) {
@@ -236,7 +258,7 @@
       if (-g.top < -1 || -g.top > g.travel + 1) return;
       const dir = Math.sign(e.deltaY);
       if (!dir) return;
-      if ((dir > 0 && curStep === S - 1) || (dir < 0 && curStep === 0)) return;
+      if ((dir > 0 && curStep === S - 1 && stepUnit >= STEP_UNITS_TOTAL) || (dir < 0 && stepUnit === 0)) return;
       e.preventDefault();
       const now = performance.now();
       if (now < stepsWheelLock) return;
@@ -244,7 +266,7 @@
       stepsWheelAcc += e.deltaY;
       if (Math.abs(stepsWheelAcc) < 20) return;
       stepsWheelAcc = 0;
-      goStep(curStep + dir, true);
+      goStepUnit(stepUnit + dir, true);
     }, { passive: false });
   }
 
