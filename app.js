@@ -293,8 +293,12 @@
   const fill = document.getElementById('meterFill');
   const heroImg = document.getElementById('heroImg');
   const heroVideo = document.getElementById('heroVideo');
-  if (heroVideo && reduce.matches) {
-    heroVideo.pause();
+  if (heroVideo) {
+    if (reduce.matches) heroVideo.pause();
+    reduce.addEventListener?.('change', () => {
+      if (reduce.matches) heroVideo.pause();
+      else heroVideo.play().catch(() => {});
+    });
   }
   const fold = document.getElementById('fold');
   const syncNavH = () => {
