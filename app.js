@@ -99,6 +99,10 @@
 
   /* авто-доскролл к блоку, как только он появляется в экране — один раз за загрузку */
   let autoLineDone = false;
+  // явный клик по якорю (меню, кнопка «Собрать смету») — не перехватываем переход авто-доскроллом
+  document.addEventListener('click', (e) => {
+    if (e.target.closest?.('a[href^="#"]')) autoLineDone = true;
+  });
   function maybeAutoLine() {
     if (autoLineDone || !pinQuery.matches || !lineSection) return;
     const g = lineGeometry();
@@ -130,6 +134,7 @@
       e.preventDefault();
       const now = performance.now();
       if (now < wheelLock) return;
+      if (Math.sign(wheelAcc) !== dir) wheelAcc = 0;
       wheelAcc += e.deltaY;
       if (Math.abs(wheelAcc) < 20) return;
       wheelLock = now + 420;
@@ -148,6 +153,7 @@
   function startLine() {
     if (!lineSection) return;
     if (pinQuery.matches) {
+      if (lineIO) { lineIO.disconnect(); lineIO = null; }
       onLineScroll();
     } else if ('IntersectionObserver' in window && !lineIO) {
       if (lineIO) lineIO.disconnect();
@@ -263,6 +269,7 @@
       e.preventDefault();
       const now = performance.now();
       if (now < stepsWheelLock) return;
+      if (Math.sign(stepsWheelAcc) !== dir) stepsWheelAcc = 0;
       stepsWheelAcc += e.deltaY;
       if (Math.abs(stepsWheelAcc) < 20) return;
       stepsWheelLock = now + 420;
@@ -275,6 +282,7 @@
   function startSteps() {
     if (!stepsSection || !S) return;
     if (pinQuery.matches) {
+      if (stepsIO) { stepsIO.disconnect(); stepsIO = null; }
       onStepsScroll();
     } else if ('IntersectionObserver' in window && !stepsIO) {
       if (stepsIO) stepsIO.disconnect();
