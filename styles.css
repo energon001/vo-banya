@@ -1069,7 +1069,7 @@ section h2 {
   .brand-note { display: none; }
   .nav__links { order: 3; flex-basis: 100%; font-size: var(--fs-small); gap: 0.65rem; flex-wrap: wrap; }
   .hero { min-height: 80svh; }
-  .hero__inner { padding-top: 5rem; padding-bottom: 5rem; }
+  .hero__inner { padding-top: 4rem; padding-bottom: 3.75rem; }
   .line__item { padding: 1.1rem 0; }
   .line__item.is-on { transform: none; }
   .works__track { grid-template-columns: 1fr; }
@@ -1131,4 +1131,45 @@ section h2 {
   .fold .facts { padding-top: 0.75rem; padding-bottom: 1rem; }
   .fold .facts b { font-size: 1.25rem; }
   .fold .facts span { font-size: 0.8rem; }
+}
+
+/* ---------- о компании (тексты с otdelka-bany.ru) ---------- */
+
+.about { padding-block: var(--section); background: var(--light); color: var(--light-ink); }
+.about__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: end; }
+.about__head p { justify-self: end; font-size: var(--fs-lead); line-height: 1.5; color: var(--light-mute); max-width: 44ch; }
+.about__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2rem, 4vw, 3rem); align-items: start; }
+.about__quote { padding: clamp(1.4rem, 3vw, 2.2rem); background: var(--light-2); border-radius: 3px; }
+.about__quote p { font-family: var(--head); font-size: var(--fs-h3); font-weight: 500; line-height: 1.15; color: var(--light-ink); max-width: 26ch; }
+.about__quote footer { margin-top: 1rem; font-size: var(--fs-ui); color: var(--light-mute); }
+.about__text p { font-size: var(--fs-body); line-height: 1.55; color: var(--light-mute); max-width: 52ch; }
+.about__text p + p { margin-top: 0.8rem; }
+.about__principles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(2rem, 4vw, 3rem); }
+.about__principles b { display: block; font-family: var(--head); font-size: var(--fs-sm-head); font-weight: 600; color: var(--gold-deep); line-height: 1.1; }
+.about__principles p { margin-top: 0.35rem; font-size: var(--fs-ui); line-height: 1.5; color: var(--light-mute); }
+.about__team { margin-top: clamp(5.25rem, 10vw, 7rem); }
+.about__team h3 { font-family: var(--head); font-size: var(--fs-h3); font-weight: 500; line-height: 1.1; }
+.about__people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: 1rem; }
+.about__people dt { font-size: var(--fs-body); font-weight: 600; color: var(--light-ink); }
+.about__people dd { margin-top: 0.15rem; font-size: var(--fs-ui); color: var(--light-mute); line-height: 1.4; }
+
+/* ---------- полезное о бане ---------- */
+
+.useful { padding-block: var(--section); background: var(--surface); }
+.useful__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: end; }
+.useful__head p { justify-self: end; font-size: var(--fs-lead); line-height: 1.5; color: var(--ink-soft); max-width: 44ch; }
+.useful__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.4rem, 3vw, 2.2rem) clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2rem, 4vw, 3rem); }
+.useful__item h3 { font-family: var(--head); font-size: var(--fs-sm-head); font-weight: 500; line-height: 1.2; color: var(--ink); max-width: 30ch; }
+.useful__item p { margin-top: 0.45rem; font-size: var(--fs-ui); line-height: 1.5; color: var(--ink-soft); max-width: 52ch; }
+.useful__more { display: inline-block; margin-top: clamp(1.5rem, 3vw, 2.2rem); font-size: var(--fs-ui); color: var(--gold-hi); text-decoration: underline; text-underline-offset: 3px; }
+.useful__more:hover { color: var(--gold); }
+
+@media (max-width: 980px) {
+  .about__head, .about__grid, .useful__head { grid-template-columns: 1fr; }
+  .about__head p, .useful__head p { justify-self: start; max-width: none; }
+  .about__principles, .about__people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .about__people, .useful__grid { grid-template-columns: 1fr; }
 }

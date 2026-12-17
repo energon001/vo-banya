@@ -404,7 +404,7 @@
   }
 
   /* ---------- появление блоков ---------- */
-  document.querySelectorAll('.price__row, .work, .steps__facts p, .contact__cols, .faq__item, .facts p').forEach((el, i) => {
+  document.querySelectorAll('.price__row, .work, .steps__facts p, .contact__cols, .faq__item, .facts p, .about__principles div, .about__people div, .useful__item').forEach((el, i) => {
     el.classList.add('reveal');
     el.style.setProperty('--d', `${(i % 4) * 70}ms`);
   });
