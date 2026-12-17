@@ -383,7 +383,7 @@
     const wa = document.getElementById('calcWa');
     const fmtName = (input) => input.closest('.calc__opt').querySelector('span').textContent.trim();
     const selected = () => calcForm.querySelector('input[name="fmt"]:checked');
-    const rub = (n) => n.toLocaleString('ru-RU').replace(/\u00a0/g, ' ') + ' ₽';
+    const rub = (n) => n.toLocaleString('ru-RU').replace(/\s/g, '\u00a0') + '\u00a0₽';
 
     const update = () => {
       const input = selected();
@@ -391,12 +391,12 @@
       const base = Number(input.dataset.base) || 0;
       const name = input.dataset.name || fmtName(input);
       const a = Number(area.value);
-      areaOut.textContent = `${a} м²`;
+      areaOut.textContent = `${a} м²`;
       const total = base;
-      sum.textContent = `от ${rub(total)}`;
-      note.textContent = `${name.toLowerCase()} · ${a} м². Стартовая цена по прайсу; точную смету составим после бесплатного замера, она фиксируется в договоре.`;
+      sum.textContent = `от ${rub(total)}`;
+      note.textContent = `${name} · ${a} м². Стартовая цена. Точную смету составим после бесплатного замера и зафиксируем в договоре.`;
       if (wa) {
-        const msg = `Здравствуйте! Интересует: ${name}, площадь ${a} м². Подскажите по смете и замеру.`;
+        const msg = `Здравствуйте! Интересует: ${name}, площадь ${a} м². Подскажите по смете и замеру.`;
         wa.href = `https://wa.me/79823657286?text=${encodeURIComponent(msg)}`;
       }
     };
