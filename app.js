@@ -296,6 +296,11 @@
   if (heroVideo && reduce.matches) {
     heroVideo.pause();
   }
+  const fold = document.getElementById('fold');
+  const syncNavH = () => {
+    if (fold && navWrap) fold.style.setProperty('--nav-h', `${Math.round(navWrap.getBoundingClientRect().height)}px`);
+  };
+  syncNavH();
   let ticking = false;
   const updateWorks = () => {
     const pin = document.getElementById('worksPin');
@@ -326,7 +331,7 @@
   addEventListener('scroll', () => {
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });
-  addEventListener('resize', () => requestAnimationFrame(updateWorks));
+  addEventListener('resize', () => { syncNavH(); requestAnimationFrame(updateWorks); });
   onScroll();
 
   /* ---------- параллакс картинок в ленте работ (лёгкий наклон при прокрутке) ---------- */
