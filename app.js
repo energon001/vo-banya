@@ -179,7 +179,7 @@
   let stepUnit = 0;
   const STEPS_SPAN = 0.8;
   /* «Замер» держим 5 прокруток колеса до перехода к «Проекту», остальные переходы — по одной */
-  const STEP0_SCROLLS = 5;
+  const STEP0_SCROLLS = 3;
   const STEP_UNITS = [0];
   for (let i = 1; i < S; i++) {
     STEP_UNITS.push(STEP_UNITS[i - 1] + (i === 1 ? STEP0_SCROLLS : 1));
