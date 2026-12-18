@@ -2,6 +2,7 @@
 // калькулятор стартовой сметы, счётчики, полоса прогресса, параллакс hero.
 
 (() => {
+  document.documentElement.classList.add('js');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---------- форматы: пин-скролл по одному формату + температурная шкала ---------- */
@@ -18,6 +19,7 @@
   const thermoGlow = document.getElementById('thermoGlow');
   const thermoMarks = [...document.querySelectorAll('.thermo__marks button')];
   const pinQuery = matchMedia('(min-width: 981px) and (prefers-reduced-motion: no-preference)');
+  const linePinQuery = matchMedia('(prefers-reduced-motion: no-preference)');
   const N = items.length;
   let curIdx = 0;
 
@@ -87,7 +89,7 @@
 
   function goTo(idx, instant) {
     idx = Math.min(N - 1, Math.max(0, idx));
-    if (pinQuery.matches) {
+    if (linePinQuery.matches) {
       const useInstant = Boolean(instant) || reduce.matches;
       scrollTarget = idx;
       clearTimeout(scrollTargetTimer);
@@ -113,7 +115,7 @@
   }
 
   function onLineScroll() {
-    if (!pinQuery.matches || scrollTarget !== null) return;
+    if (!linePinQuery.matches || scrollTarget !== null) return;
     const g = lineGeometry();
     const p = Math.min(1, Math.max(0, (-g.top) / (g.travel * LINE_SPAN)));
     const idx = Math.round(p * (N - 1));
@@ -125,7 +127,7 @@
   let wheelLock = 0;
   if (lineSection) {
     lineSection.addEventListener('wheel', (e) => {
-      if (!pinQuery.matches) return;
+      if (!linePinQuery.matches) return;
       const g = lineGeometry();
       if (-g.top < -1 || -g.top > g.travel + 1) return;
       const dir = Math.sign(e.deltaY);
@@ -149,23 +151,28 @@
   }
   thermoMarks.forEach((b) => b.addEventListener('click', () => goTo(Number(b.dataset.idx))));
 
-  let lineIO = null;
+  /* запасной режим без пин-скролла (например, prefers-reduced-motion: reduce):
+     активный формат: первый пункт, который ещё ниже блока с картинкой */
+  function onLineScrollMobile() {
+    if (linePinQuery.matches || !lineSection) return;
+    const stage = lineSection.querySelector('.line__stage');
+    const stageBottom = stage ? stage.getBoundingClientRect().bottom : (navWrap ? navWrap.getBoundingClientRect().bottom : 0);
+    const ref = Math.min(innerHeight - 1, Math.max(0, stageBottom) + 40);
+    let idx = N - 1;
+    for (let i = 0; i < N; i++) {
+      if (items[i].getBoundingClientRect().bottom > ref) { idx = i; break; }
+    }
+    if (idx !== curIdx) activate(idx);
+  }
   function startLine() {
     if (!lineSection) return;
-    if (pinQuery.matches) {
-      if (lineIO) { lineIO.disconnect(); lineIO = null; }
-      onLineScroll();
-    } else if ('IntersectionObserver' in window && !lineIO) {
-      lineIO = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) activate(items.indexOf(e.target)); });
-      }, { rootMargin: '-40% 0px -45% 0px', threshold: 0 });
-      items.forEach((el) => lineIO.observe(el));
-    }
+    if (linePinQuery.matches) onLineScroll();
+    else onLineScrollMobile();
   }
 
   activate(0);
   startLine();
-  pinQuery.addEventListener('change', startLine);
+  linePinQuery.addEventListener('change', startLine);
 
   /* ---------- этапы: пин-скролл по одному этапу (модель «Пяти форматов») ---------- */
   const steps = [...document.querySelectorAll('.step')];
@@ -302,7 +309,10 @@
   }
   const fold = document.getElementById('fold');
   const syncNavH = () => {
-    if (fold && navWrap) fold.style.setProperty('--nav-h', `${Math.round(navWrap.getBoundingClientRect().height)}px`);
+    if (!navWrap) return;
+    const h = `${Math.round(navWrap.getBoundingClientRect().height)}px`;
+    document.documentElement.style.setProperty('--nav-h', h);
+    if (fold) fold.style.setProperty('--nav-h', h);
   };
   syncNavH();
   let ticking = false;
@@ -335,7 +345,7 @@
   addEventListener('scroll', () => {
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });
-  addEventListener('resize', () => { syncNavH(); requestAnimationFrame(updateWorks); });
+  addEventListener('resize', () => { syncNavH(); requestAnimationFrame(() => { updateWorks(); startLine(); }); });
   onScroll();
 
   /* ---------- параллакс картинок в ленте работ (лёгкий наклон при прокрутке) ---------- */
