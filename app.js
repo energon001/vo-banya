@@ -19,7 +19,7 @@
   const thermoGlow = document.getElementById('thermoGlow');
   const thermoMarks = [...document.querySelectorAll('.thermo__marks button')];
   const pinQuery = matchMedia('(min-width: 981px) and (prefers-reduced-motion: no-preference)');
-  const linePinQuery = matchMedia('(prefers-reduced-motion: no-preference)');
+  const linePinQuery = matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 981px), (prefers-reduced-motion: no-preference) and (max-width: 980px) and (min-height: 560px)');
   const N = items.length;
   let curIdx = 0;
 
@@ -155,9 +155,7 @@
      активный формат: первый пункт, который ещё ниже блока с картинкой */
   function onLineScrollMobile() {
     if (linePinQuery.matches || !lineSection) return;
-    const stage = lineSection.querySelector('.line__stage');
-    const stageBottom = stage ? stage.getBoundingClientRect().bottom : (navWrap ? navWrap.getBoundingClientRect().bottom : 0);
-    const ref = Math.min(innerHeight - 1, Math.max(0, stageBottom) + 40);
+    const ref = Math.round(innerHeight * 0.45);
     let idx = N - 1;
     for (let i = 0; i < N; i++) {
       if (items[i].getBoundingClientRect().bottom > ref) { idx = i; break; }

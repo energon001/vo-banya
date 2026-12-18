@@ -1,5 +1,6 @@
 // Мобильное меню: лого раскрывает навигацию, повторный тап или выбор пункта закрывает.
 (() => {
+  document.documentElement.classList.add('js');
   const wrap = document.querySelector('.nav-wrap');
   const brand = wrap?.querySelector('.brand');
   const links = document.getElementById('siteNav');
